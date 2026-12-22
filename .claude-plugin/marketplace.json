@@ -1,0 +1,12 @@
+{
+  "name": "efracodes",
+  "owner": { "name": "EFRA.CODES", "url": "https://github.com/efracodes" },
+  "description": "Skills de Claude Code de EFRA.CODES",
+  "plugins": [
+    {
+      "name": "browser-tools",
+      "source": "./plugins/browser-tools",
+      "description": "Skills para idear y construir tools que corren completas en el browser"
+    }
+  ]
+}
