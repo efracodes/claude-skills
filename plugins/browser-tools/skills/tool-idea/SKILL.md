@@ -34,9 +34,13 @@ La tool ideal corre completa en el browser: TypeScript, PGlite como base de dato
 
 | Valor | Cuándo |
 |---|---|
-| `sí` | Todo ocurre con la app abierta y con datos que la persona escribe o importa |
+| `sí` | Todo ocurre con la app abierta, con datos que la persona escribe o importa, o con APIs que aceptan peticiones desde el browser |
 | `parcial` | Lo principal funciona así, pero una parte necesita servidor. Nombra esa parte |
-| `no` | Lo principal necesita trabajar con la app cerrada, enviar emails, guardar claves secretas o leer sitios que bloquean peticiones de otros orígenes (CORS) |
+| `no` | Lo principal necesita trabajar con la app cerrada, enviar emails, usar una clave secreta compartida por todos los usuarios o leer un sitio que bloquea peticiones de otros orígenes (CORS) |
+
+**Claves:** las claves propias de cada persona pueden guardarse localmente en el browser. Solo una clave del autor, compartida por todos los usuarios, necesita servidor.
+
+**APIs externas:** el soporte de CORS cambia entre servicios, y también entre los hosts y métodos de autenticación de un mismo servicio. Compruébalo en su documentación o con una petición de prueba antes de responder. Si no puedes comprobarlo, escribe el valor más probable, di que falta confirmar CORS y termina la línea con `(supuesto)`.
 
 Con `no`, `Siguiente` propone una versión reducida que sí quepa en el browser, o un servicio existente que ya lo resuelva.
 

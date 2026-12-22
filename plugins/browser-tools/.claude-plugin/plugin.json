@@ -1,6 +1,6 @@
 {
   "name": "browser-tools",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Skills para idear y construir tools que corren completas en el browser",
   "author": { "name": "EFRA.CODES", "url": "https://github.com/efracodes" },
   "repository": "https://github.com/efracodes/claude-skills",
