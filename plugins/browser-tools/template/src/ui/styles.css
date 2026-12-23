@@ -1,0 +1,5 @@
+/* Only what this tool adds. Colors, fields, buttons and lists come from base/brand.css. */
+.app{flex:1;width:100%;max-width:760px;margin:auto;padding-top:max(20px,env(safe-area-inset-top))}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 12px;border-bottom:1px solid var(--line)}
+.item b{overflow-wrap:anywhere}
+.item .del{display:inline;width:auto;border:0;padding:10px}

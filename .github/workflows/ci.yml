@@ -1,0 +1,35 @@
+name: Probar plantilla
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # Makes a tool the way the skill does, and runs everything that tool would run.
+  template:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: node --test plugins/browser-tools/scripts/*.test.mjs
+      - run: node plugins/browser-tools/scripts/tool.mjs new tool-prueba Prueba 'Tool de prueba' "$RUNNER_TEMP/tool-prueba"
+      - working-directory: ${{ runner.temp }}/tool-prueba
+        run: |
+          npm ci
+          npm test
+          npm run build
+          npx playwright install --with-deps ${{ matrix.browser }}
+          npm run test:e2e -- --project=${{ matrix.browser }}
+      - if: matrix.browser == 'chromium'
+        working-directory: ${{ runner.temp }}/tool-prueba
+        run: |
+          npm run screenshots
+          node "$GITHUB_WORKSPACE/plugins/browser-tools/scripts/tool.mjs" check

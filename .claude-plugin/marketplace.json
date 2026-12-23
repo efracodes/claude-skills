@@ -6,7 +6,7 @@
     {
       "name": "browser-tools",
       "source": "./plugins/browser-tools",
-      "description": "Skills para idear y construir tools que corren completas en el browser"
+      "description": "Skills para idear, diseñar, construir y publicar tools que corren completas en el browser"
     }
   ]
 }
